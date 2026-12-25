@@ -1,0 +1,37 @@
+<!-- ============ TENTANG ============ -->
+<section class="screen" id="about">
+  <div class="about">
+    <h1>Tentang</h1>
+    <p>Renshū adalah buku latihan pribadi untuk membaca dan menulis kana serta kosakata JLPT N5. Tanpa jadwal wajib. Progress tersimpan di peramban ini<span class="sync-only"> dan disinkronkan ke server supaya sama di semua perangkat</span>.</p>
+    <p class="small muted" id="aNote" hidden></p>
+    <div class="sync-only">
+    <h2>Sinkron antar perangkat</h2>
+    <p id="aSync" class="num">Belum pernah sinkron</p>
+    <p class="small muted">Sinkron berjalan sendiri saat aplikasi dibuka, setiap sesi selesai dan saat koneksi kembali. Bila gagal, latihan tetap tersimpan di perangkat ini dan dikirim lain kali</p>
+    <div class="actions"><button class="btn sec" id="aSyncNow">Sinkron sekarang</button></div>
+    </div>
+    <h2>Cadangan</h2>
+    <p>Simpan seluruh progress dan setelan sebagai file JSON, atau pulihkan dari file cadangan.</p>
+    <p class="small muted">Saat memulihkan, isi file digabung dengan data di perangkat ini: untuk setiap kana atau kata dipakai catatan yang paling baru, dan catatan yang lebih lama dari reset terakhir tidak ikut</p>
+    <div class="actions"><button class="btn sec" id="aExport">Unduh cadangan</button><button class="btn sec" id="aImport">Pulihkan dari file</button><input type="file" id="aFile" accept="application/json,.json" hidden></div>
+    <p class="small muted" id="aBackupMsg" style="margin-top:12px" aria-live="polite"></p>
+    <h2>Isi data</h2>
+    <ul id="aCounts"></ul>
+    <h2>Sumber dan lisensi</h2>
+    <ul>
+      <li>Urutan dan bentuk goresan kana: <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a> oleh Ulrich Apel, lisensi CC BY-SA 3.0</li>
+      <li>Kosakata N5, arti Inggris dan kalimat contoh: <a href="https://github.com/evanclan/OpenJLPT" target="_blank" rel="noopener">OpenJLPT</a> (CC BY-SA 4.0), yang bersumber dari JMdict/EDICT (Electronic Dictionary Research and Development Group, CC BY-SA 4.0) dan Tatoeba (CC BY 2.0 FR)</li>
+      <li>Arti Indonesia diterjemahkan dari arti Inggris OpenJLPT. Arti Inggris asli selalu ditampilkan supaya bisa dibandingkan. Bentuk sopan dan kasual dibuat otomatis dari jenis kata</li>
+      <li>Romaji kalimat contoh dibuat otomatis dari furigana, pemisahan kata bisa kurang tepat</li>
+      <li>Font: Klee One (Fontworks) dan Instrument Sans, keduanya SIL Open Font License, dimuat dari Google Fonts</li>
+    </ul>
+    <h2>Reset progress</h2>
+    <p>Menghapus semua riwayat membaca, menulis dan kosakata. <span class="sync-only">Perangkat lain ikut terhapus pada sinkron berikutnya.</span> Setelan tidak ikut dihapus.</p>
+    <div class="actions"><button class="btn sec" id="aReset">Hapus semua progress</button></div>
+    <div class="confirm" id="aConfirm" hidden>
+      <p>Semua progress akan dihapus<span class="sync-only"> di semua perangkat</span>. Unduh cadangan dulu bila ingin menyimpannya</p>
+      <div class="actions" style="margin-top:0"><button class="btn" id="aYes">Ya, hapus</button><button class="btn sec" id="aNo">Batal</button></div>
+    </div>
+    <p class="small muted" id="aDone" style="margin-top:12px"></p>
+  </div>
+</section>

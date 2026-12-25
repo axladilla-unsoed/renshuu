@@ -1,0 +1,21 @@
+# Renshū sync server. Pasang: sudo cp server/renshuu-sync.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now renshuu-sync
+[Unit]
+Description=Renshu sync server (progress antar perangkat)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Environment=RENSHUU_DATA=/srv/renshuu-data
+Environment=RENSHUU_PORT=8097
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /srv/renshuu-app/server/sync_server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/srv/renshuu-data
+
+[Install]
+WantedBy=multi-user.target

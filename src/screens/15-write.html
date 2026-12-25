@@ -1,0 +1,40 @@
+<!-- ============ MENULIS ============ -->
+<section class="screen" id="write">
+  <div class="toolbar" id="wSet"></div>
+  <div class="write">
+    <div class="sheet">
+      <div id="wLvTop"></div>
+      <div class="ask">
+        <div class="q" id="wQ"></div>
+        <div class="tools">
+          <button class="btn sec icon" id="wAnim" title="Putar urutan goresan" aria-label="Putar urutan goresan"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>
+          <button class="btn sec icon" id="wUndo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/></svg></button>
+          <button class="btn sec icon" id="wClear" title="Hapus semua" aria-label="Hapus semua"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+        </div>
+      </div>
+      <div class="cells" id="wCells"></div>
+      <div class="verdict" id="wV" aria-live="polite"></div>
+      <div class="actions" id="wAct"></div>
+    </div>
+    <aside class="panel">
+      <h3>Item</h3>
+      <div class="itempick"><select id="wItem" aria-label="Pilih kana"></select><button class="btn sec" id="wNextItem">Berikutnya</button></div>
+      <div id="wLvHome"><div id="wLvWrap">
+        <h3>Level panduan</h3>
+        <div class="lv" id="wLv"></div>
+        <p class="lvnote" id="wLvNote"></p>
+        <p class="lvdesc" id="wLvDesc"></p>
+      </div></div>
+      <h3>Tangga level item ini</h3>
+      <div class="ladder" id="wLadder"></div>
+      <h3>Toleransi</h3>
+      <div class="seg" id="wTol"><button data-t="1.3">Longgar</button><button data-t="1" class="on">Sedang</button><button data-t="0.75">Ketat</button></div>
+      <div id="wRefBox" style="display:none;margin-top:24px">
+        <h3>Contoh</h3>
+        <label class="chk"><input type="checkbox" id="wShowRef"> Tampilkan contoh</label>
+        <p class="small muted" style="margin-top:4px">Mengintip sebelum Periksa membuat percobaan ini tidak dihitung bersih, juga tidak dihitung gagal</p>
+        <svg class="ref" id="wRef" viewBox="0 0 109 109" style="visibility:hidden" aria-label="Contoh bentuk"></svg>
+      </div>
+    </aside>
+  </div>
+</section>

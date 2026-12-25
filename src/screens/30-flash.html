@@ -1,0 +1,18 @@
+<!-- ============ FLASHCARD ============ -->
+<section class="screen" id="flash">
+  <h1>Flashcard</h1>
+  <p class="lede">Ketuk kartu untuk membalik, lalu nilai jujur: ingat atau tidak</p>
+  <div class="toolbar"><div class="seg" id="fKind" hidden><button data-k="kana" class="on">Kana</button><button data-k="vocab">Kosakata</button></div></div>
+  <div class="toolbar" id="fSet"></div>
+  <p class="fcount num" id="fCount"></p>
+  <div class="flip" id="fCard" tabindex="0" role="button" aria-label="Balik kartu"><div class="in">
+    <div class="face"><div id="fFront"></div><span class="hint">Ketuk untuk membalik</span></div>
+    <div class="face back" id="fBack"></div>
+  </div></div>
+  <div class="stage" id="fEnd" hidden style="margin:0 auto"></div>
+  <div class="rate" id="fRate">
+    <button class="btn sec" data-r="0">Salah</button>
+    <button class="btn" data-r="1">Benar</button>
+  </div>
+  <p class="note" style="text-align:center;margin:16px auto 0" id="fNote"></p>
+</section>
