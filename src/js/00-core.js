@@ -19,6 +19,8 @@ const TWINS=[['ぬ','め'],['れ','わ','ね'],['さ','ち'],['う','つ'],['ま
 function twinsOf(ch){ const s=new Set(); TWINS.forEach(t=>{ if(t.includes(ch)) t.forEach(c=>c!==ch&&s.add(c)); }); return [...s]; }
 
 /* ---------- data kosakata ---------- */
+// kompatibilitas: kode lama membaca v.example (satu contoh); data baru punya v.examples (3-4 contoh)
+VOCAB.forEach(v=>{ v.examples=v.examples||(v.example?[v.example]:[]); v.example=v.examples[0]||null; });
 const VOCAB_BY=Object.fromEntries(VOCAB.map(v=>[v.id,v]));
 const CATS={greeting:'Salam dan ungkapan',number:'Angka dan hitungan',time:'Waktu',people:'Orang',body:'Tubuh dan kesehatan',food:'Makanan dan minuman',
   place:'Tempat',verb:'Kata kerja',adjective:'Kata sifat',question:'Kata tanya',demonstrative:'Kata tunjuk',adverb:'Kata keterangan',other:'Benda dan lainnya'};

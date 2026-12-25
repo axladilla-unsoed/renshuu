@@ -1,6 +1,7 @@
 <!-- ============ MENULIS ============ -->
 <section class="screen" id="write">
   <div class="write">
+    <div class="wmain">
     <div class="sheet">
       <button class="btn sec wcur" id="wCur" aria-haspopup="dialog" aria-controls="wPick"></button>
       <div id="wLvTop"></div>
@@ -16,13 +17,29 @@
       <div class="verdict" id="wV" aria-live="polite"></div>
       <div class="actions" id="wAct"></div>
     </div>
-    <aside class="panel">
-      <div id="wLvHome"><div id="wLvWrap">
+    <div class="wbelow" id="wBelow">
+      <div class="wb-lv" id="wLvHome"><div id="wLvWrap">
         <h3>Level panduan</h3>
         <div class="lv" id="wLv"></div>
         <p class="lvnote" id="wLvNote"></p>
         <p class="lvdesc" id="wLvDesc"></p>
       </div></div>
+      <div class="wb-side">
+      <div class="wb-tol">
+        <h3>Toleransi</h3>
+        <div class="seg" id="wTol"><button data-t="1.3">Longgar</button><button data-t="1" class="on">Sedang</button><button data-t="0.75">Ketat</button></div>
+      </div>
+      <div class="wb-ladder" id="wLadderBelow"></div>
+      <div class="wb-ref" id="wRefBox" style="display:none">
+        <h3>Contoh</h3>
+        <label class="chk"><input type="checkbox" id="wShowRef"> Tampilkan contoh</label>
+        <p class="small muted" style="margin-top:4px">Mengintip sebelum Periksa membuat percobaan ini tidak dihitung bersih, juga tidak dihitung gagal</p>
+        <svg class="ref" id="wRef" viewBox="0 0 109 109" style="visibility:hidden" aria-label="Contoh bentuk"></svg>
+      </div>
+      </div>
+    </div>
+    </div>
+    <aside class="panel">
       <div class="wpick" id="wPick" role="dialog" aria-label="Pilih kana">
         <div class="wpick-head"><h3>Pilih kana</h3><button class="btn sec icon wpick-close" id="wPickClose" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
         <div class="wset" id="wSet"></div>
@@ -30,16 +47,10 @@
         <button class="btn sec" id="wNextItem">Berikutnya</button>
       </div>
       <div class="wpick-backdrop" id="wPickBg" hidden></div>
-      <h3>Tangga level item ini</h3>
-      <div class="ladder" id="wLadder"></div>
-      <h3>Toleransi</h3>
-      <div class="seg" id="wTol"><button data-t="1.3">Longgar</button><button data-t="1" class="on">Sedang</button><button data-t="0.75">Ketat</button></div>
-      <div id="wRefBox" style="display:none;margin-top:24px">
-        <h3>Contoh</h3>
-        <label class="chk"><input type="checkbox" id="wShowRef"> Tampilkan contoh</label>
-        <p class="small muted" style="margin-top:4px">Mengintip sebelum Periksa membuat percobaan ini tidak dihitung bersih, juga tidak dihitung gagal</p>
-        <svg class="ref" id="wRef" viewBox="0 0 109 109" style="visibility:hidden" aria-label="Contoh bentuk"></svg>
-      </div>
+      <div id="wLadderHome"><div class="wladder" id="wLadderBox">
+        <h3>Tangga level item ini</h3>
+        <div class="ladder" id="wLadder"></div>
+      </div></div>
     </aside>
   </div>
 </section>

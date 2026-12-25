@@ -34,7 +34,7 @@ Hasilnya `index.html` dan folder `dist/`. Sumber tampilan dan logika ada di `src
 ## Sumber data dan lisensi
 
 - Urutan dan bentuk goresan: [KanjiVG](https://kanjivg.tagaini.net/) oleh Ulrich Apel, CC BY-SA 3.0
-- Kosakata, arti Inggris, dan kalimat contoh: [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0), bersumber dari JMdict/EDICT (EDRDG, CC BY-SA 4.0) dan Tatoeba (CC BY 2.0 FR)
+- Kosakata, arti Inggris, dan kalimat contoh: [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0), bersumber dari JMdict/EDICT (EDRDG, CC BY-SA 4.0) dan Tatoeba (CC BY 2.0 FR). Sebagian kalimat contoh dan romaji dibuat AI dan diberi label
 - Font: Klee One dan Instrument Sans (SIL Open Font License)
 
 Kode berlisensi MIT. Data di atas tetap mengikuti lisensi masing-masing. Rincian ada di [LICENSE](LICENSE).

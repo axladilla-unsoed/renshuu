@@ -60,6 +60,7 @@ def norm(s):
 def main():
     vocab = json.load(open(os.path.join(ROOT, 'data', 'vocab.json'), encoding='utf-8'))
     errors = collections.defaultdict(list)  # id -> [msg]
+    fatal = []  # contoh kurang/tidak lengkap: build gagal
     warn = []
     doubt = []
 
@@ -72,13 +73,19 @@ def main():
             errors[v['id']].append(f'kategori tidak dikenal: {v.get("category")}')
         if 'altMeanings' not in v or not isinstance(v['altMeanings'], list):
             errors[v['id']].append('altMeanings bukan list')
-        ex = v.get('example')
-        if ex:
-            for f in ('ja', 'en', 'id'):
+        exs = v.get('examples') or []
+        if len(exs) < 3:
+            fatal.append(f"{v['writeKana']}: hanya {len(exs)} contoh (minimal 3)")
+        if len(exs) > 4:
+            fatal.append(f"{v['writeKana']}: {len(exs)} contoh (maksimal 4)")
+        for k, ex in enumerate(exs, 1):
+            for f in ('ja', 'romaji', 'en', 'id'):
                 if not ex.get(f):
-                    errors[v['id']].append(f'example.{f} kosong')
-            if '!' in (ex.get('id') or ''):
-                warn.append(f"{v['writeKana']}: terjemahan contoh memakai tanda seru")
+                    fatal.append(f"{v['writeKana']}: contoh {k} field {f} kosong")
+            if ex.get('source') not in ('tatoeba', 'ai'):
+                fatal.append(f"{v['writeKana']}: contoh {k} sumber tidak dikenal")
+            if '!' in (ex.get('id') or '') + (ex.get('en') or '') or '！' in ex.get('ja', ''):
+                warn.append(f"{v['writeKana']}: contoh {k} memakai tanda seru")
         if v['type'] in ('verb', 'adjective') and not (v.get('casual') and v.get('wordCasual')):
             errors[v['id']].append('bentuk kasual kosong')
         if v['type'] not in ('verb', 'adjective') and (v.get('casual') or v.get('wordCasual')):
@@ -197,10 +204,29 @@ def main():
     L.append('\n## (3) Kelengkapan field\n')
     comp = [(vid, m) for vid, ms in errors.items() for m in ms if 'kosong' in m or 'kategori' in m]
     L.append(f'- Field wajib kosong: {len(comp)}')
-    no_ex = [v for v in vocab if not v.get('example')]
-    L.append(f'- Tanpa contoh kalimat (tidak ada di OpenJLPT): {len(no_ex)} ' + ' '.join(v['writeKana'] for v in no_ex))
-    no_rom = [v for v in vocab if v.get('example') and not v['example']['romaji']]
-    L.append(f'- Contoh tanpa romaji (furigana sumber tidak lengkap): {len(no_rom)}')
+    allx = [(v, x) for v in vocab for x in v.get('examples') or []]
+    n_by = collections.Counter(len(v.get('examples') or []) for v in vocab)
+    L.append(f'- Kata dengan contoh kurang dari 3 atau contoh tanpa romaji/EN/ID: {len(fatal)} (build gagal bila lebih dari 0)')
+    L.append('\n## (3b) Contoh kalimat\n')
+    L.append(f'- Total contoh: **{len(allx)}**; kata dengan 3 contoh: {n_by[3]}, dengan 4 contoh: {n_by[4]}')
+    L.append(f'- Tatoeba, furigana lengkap dari sumber: {sum(1 for v, x in allx if x["source"] == "tatoeba" and not x.get("filled") and not x["romajiAI"])}')
+    L.append(f'- Tatoeba, furigana dilengkapi otomatis dari kamus bacaan dataset: {sum(1 for v, x in allx if x.get("filled"))}')
+    L.append(f'- Tatoeba, romaji dibuat AI: {sum(1 for v, x in allx if x["romajiAI"])}')
+    L.append(f'- Kalimat dibuat AI (kana saja): {sum(1 for v, x in allx if x["source"] == "ai")}')
+    L.append('- Sumber: kalimat Tatoeba dari seluruh contoh OpenJLPT N5 sampai N1 yang memuat kata, terpendek dulu; '
+             'kalimat bertanda seru tidak dipakai. Kalimat AI hanya mengisi kata yang kalimat Tatoeba-nya kurang dari 3.')
+    L.append('\n### Kalimat dibuat AI\n')
+    L.append('| Kata | Kalimat | Romaji | EN | ID |')
+    L.append('|---|---|---|---|---|')
+    for v, x in allx:
+        if x['source'] == 'ai':
+            L.append(f'| {v["writeKana"]} | {x["ja"]} | {x["romaji"]} | {x["en"]} | {x["id"]} |')
+    L.append('\n### Romaji dibuat AI (kalimat Tatoeba)\n')
+    L.append('| Kata | Tatoeba | Kalimat | Romaji |')
+    L.append('|---|---|---|---|')
+    for v, x in allx:
+        if x['romajiAI']:
+            L.append(f'| {v["writeKana"]} | #{x["tatoeba"]} | {x["ja"]} | {x["romaji"]} |')
     L.append('\n## (4) Konjugasi -masu vs daftar pengecualian\n')
     L.append('| Bentuk kamus | Kanji | Di data | Seharusnya | Hasil |')
     L.append('|---|---|---|---|---|')
@@ -224,10 +250,13 @@ def main():
         if why.startswith('contoh'):
             L.append(f'- {v["writeKana"]}: {why[8:]}')
     L.append('\n### Batas romaji contoh\n')
-    L.append('- Romaji kalimat contoh dibuat otomatis dari furigana. Partikel は/へ/を dan spasi antarkata ditebak dengan aturan sederhana, jadi pemisahan kata bisa kurang tepat pada kalimat yang banyak hiragana.')
+    L.append('- Romaji kalimat Tatoeba dibuat otomatis dari furigana; romaji kalimat AI dari kana dengan batas partikel yang ditandai. Partikel は/へ/を dan spasi antarkata ditebak dengan aturan sederhana, jadi pemisahan kata bisa kurang tepat pada kalimat yang banyak hiragana.')
     if warn:
         L.append('\n## Peringatan\n')
         L.extend('- ' + w for w in warn)
+    if fatal:
+        L.append('\n## Contoh kalimat tidak lengkap (build gagal)\n')
+        L.extend('- ' + f for f in fatal)
     if errors:
         L.append('\n## Entri gagal (tidak disematkan)\n')
         for vid, ms in errors.items():
@@ -236,6 +265,9 @@ def main():
     os.makedirs(os.path.join(ROOT, 'review'), exist_ok=True)
     open(os.path.join(ROOT, 'review', 'vocab-report.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print(f'lolos {len(ok)}/{len(vocab)}, gagal {len(errors)}, homofon {len(dup_word)}, romaji beda {len(rom_diff)}, ragu {len(doubt)}')
+    if fatal:
+        print('GAGAL: contoh kalimat tidak lengkap:\n  ' + '\n  '.join(fatal[:20]))
+        return 2
     return 0 if not errors else 1
 
 

@@ -179,6 +179,8 @@ WORDS = set()  # kata hiragana yang dikenal (diisi build_vocab) untuk memisah pa
 PUNCT = {'。': '.', '、': ',', '？': '?', '！': '!', '「': '"', '」': '"', '『': '"', '』': '"', '・': ' ', '　': ' ', '（': '(', '）': ')', '：': ':', '…': '...', '〜': '~', '～': '~'}
 SINGLE_PRT = set('がにでともの')
 MULTI_PRT = ['でした', 'です', 'では', 'には', 'から', 'まで', 'より', 'ので', 'けど']
+MULTI_ROMAJI = {'では': 'de wa', 'には': 'ni wa'}
+NO_PRT_NEXT = set('っゃゅょー')  # partikel tidak pernah diikuti huruf kecil: 上がった = okurigana, bukan partikel が
 
 
 def _segments(f):
@@ -260,6 +262,12 @@ def sentence_romaji(f):
                 honor = prev[1] in 'おご' and (pre_prev is None or pre_prev[0] != 'hira' or len(cur) == 1)
                 if not honor:
                     flush()
+                elif len(cur) > 1 and any(cur[:-1].endswith(w) for w in WORDS if len(w) >= 2):
+                    # このお菓子: kata hiragana yang dikenal + awalan お/ご -> pisah sebelum お
+                    pre = cur[-1]
+                    cur = cur[:-1]
+                    flush()
+                    cur = pre
             elif prev and prev[0] == 'kata' and kind == 'kanji':
                 flush()
             cur += to_hira(rd) if kind == 'kanji' else rd
@@ -276,7 +284,7 @@ def sentence_romaji(f):
                    and all(s[0] == 'hira' for s in segs[i:i + len(m)])), None)
         if mp:
             flush()
-            out.append(kana_to_romaji(mp))
+            out.append(MULTI_ROMAJI.get(mp) or kana_to_romaji(mp))
             i += len(mp)
             continue
         kanji_before = prev is not None and prev[0] in ('kanji', 'kata')
@@ -300,7 +308,7 @@ def sentence_romaji(f):
             out.append({'を': 'o', 'は': 'wa', 'へ': 'e'}[text])
             i += 1
             continue
-        if text in SINGLE_PRT and after_content:
+        if text in SINGLE_PRT and after_content and not (nxt and nxt[1][:1] in NO_PRT_NEXT):
             flush()
             out.append(kana_to_romaji(text))
             i += 1
@@ -313,7 +321,8 @@ def sentence_romaji(f):
     s = re.sub(r'\s+([.,?!:)])', r'\1', s)
     s = re.sub(r'\s+', ' ', s).strip()
     k = 1 if s[:1] in '"(' else 0
-    return s[:k] + s[k:k + 1].upper() + s[k + 1:]
+    s = s[:k] + s[k:k + 1].upper() + s[k + 1:]
+    return re.sub(r'([.?] )([a-z])', lambda m: m.group(1) + m.group(2).upper(), s)
 
 
 def example_plain_kana(f):

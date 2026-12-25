@@ -4,6 +4,8 @@ Pemakaian: python3 tools/build_data.py
 - kana: tools/kana.py (211 bentuk)
 - goresan: tools/cache/kvg.json (dibuat tools/fetch_kvg.py dari KanjiVG)
 - kosakata: data/vocab.json (dibuat tools/build_vocab.py, lolos tools/check_vocab.py); bila belum ada -> []
+  Pipeline kosakata dijalankan dulu: build_vocab -> check_vocab. Build berhenti bila check_vocab menemukan kata dengan
+  kurang dari 3 contoh atau contoh tanpa romaji/EN/ID. Lewati dengan --no-vocab (memakai data/vocab.checked.json lama).
 """
 import glob
 import json
@@ -23,12 +25,20 @@ def read(p):
 
 
 def main():
+    if '--no-vocab' not in sys.argv:
+        import build_vocab
+        import check_vocab
+        build_vocab.main()
+        if check_vocab.main() == 2:
+            raise SystemExit('build dibatalkan: contoh kalimat kosakata tidak lengkap (lihat review/vocab-report.md)')
     kana = kana_list()
     kvg_all = json.load(open(os.path.join(HERE, 'cache', 'kvg.json'), encoding='utf-8'))
     vpath = os.path.join(ROOT, 'data', 'vocab.checked.json')  # hanya entri yang lolos tools/check_vocab.py
     vocab = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else []
     for v in vocab:
         v.pop('datasetRomaji', None)
+        for x in v.get('examples') or []:
+            x.pop('filled', None)  # hanya untuk laporan
     need = set()
     for k in kana:
         need.update(k['char'])

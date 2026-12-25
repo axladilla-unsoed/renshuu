@@ -3,6 +3,14 @@ const VQ={i:0,score:0,deck:[],missed:[],answered:false,sig:'',forms:[]};
 const vs=()=>settings.vocab;
 const vSig=()=>JSON.stringify([vs().cat,vs().due,vs().dir,vs().form]);
 const formLabel={sopan:'Sopan',kasual:'Kasual'};
+// contoh kalimat: label sumber di bawah tiap kalimat
+const exSrc=x=>x.source==='ai'?'Dibuat AI':x.romajiAI?'Tatoeba, romaji dibuat AI':'Tatoeba';
+const exHtml=x=>`<div class="ex"><p lang="ja">${esc(x.ja)}</p><p>${esc(x.romaji)}</p><p class="muted">EN ${esc(x.en)}</p><p>ID ${esc(x.id)}</p><p class="exsrc">${exSrc(x)}</p></div>`;
+function examplesHtml(v){
+  const xs=v.examples||[]; if(!xs.length) return '';
+  const rest=xs.slice(1);
+  return exHtml(xs[0])+(rest.length?`<button class="exmore" type="button" aria-expanded="false" aria-controls="exRest">Contoh lain (${rest.length})<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div id="exRest" hidden>${rest.map(exHtml).join('')}</div>`:'');
+}
 function vIds(){ const c=vs().cat; return VOCAB.filter(v=>c==='all'||v.category===c).map(v=>v.id); }
 function vNewDeck(cont){
   let ids;
@@ -55,7 +63,7 @@ function renderVocab(){
 }
 function vAns(ok,v,f,extra,raw){
   VQ.answered=true; if(ok)VQ.score++; else VQ.missed.push(v);
-  const st=srsAnswer('vocab',v.id,ok), ex=v.example;
+  const st=srsAnswer('vocab',v.id,ok);
   $('#vFb').innerHTML=`<div class="head ${ok?'':'no'}">${ok?'<span class="mk" lang="ja">○</span>Benar':'× Belum tepat'}</div>
   ${extra?`<p class="small muted" style="margin-top:4px">${extra}</p>`:''}
   <dl><dt>Arti</dt><dd>${esc(v.meaning)}${v.altMeanings.length?` <span class="muted">(juga: ${esc(v.altMeanings.join(', '))})</span>`:''}</dd>
@@ -65,9 +73,10 @@ function vAns(ok,v,f,extra,raw){
   ${raw!==undefined?`<dt>Ketikanmu</dt><dd class="muted">${esc(raw)||'kosong'} → ${esc(normR(raw))||'kosong'} (target ${esc(normR(formRomaji(v,f)))})</dd>`:''}
   <dt>Kotak SRS</dt><dd class="num">${st.box} dari 5, ${dueText(st)}</dd></dl>
   ${v.note?`<p class="small muted" style="margin-top:8px">Catatan data: ${esc(v.note)}</p>`:''}
-  ${ex?`<div class="ex"><p lang="ja">${esc(ex.ja)}</p>${ex.romaji?`<p>${esc(ex.romaji)}</p>`:''}<p class="muted">EN ${esc(ex.en)}</p><p>ID ${esc(ex.id)}</p></div>`:'<div class="ex"><p class="muted">Tidak ada kalimat contoh untuk kata ini di OpenJLPT</p></div>'}
-  <p class="src">${esc(v.source)}. Kata, arti Inggris dan kalimat dari OpenJLPT (JMdict, Tatoeba). Arti Indonesia diterjemahkan dari arti Inggris${ex&&ex.romaji?'. Romaji kalimat dibuat otomatis dari furigana':''}</p>
+  ${examplesHtml(v)}
+  <p class="src">${esc(v.source)}. Kata, arti Inggris dan kalimat bertanda Tatoeba dari OpenJLPT (JMdict, Tatoeba). Arti Indonesia diterjemahkan dari arti Inggris. Romaji kalimat Tatoeba dibuat otomatis dari furigana. Kalimat bertanda Dibuat AI ditulis AI dengan huruf kana saja</p>
   <div class="actions"><button class="btn" id="vNext">Lanjut</button></div>`;
+  const more=$('#vFb .exmore'); if(more) more.onclick=()=>{ const open=more.getAttribute('aria-expanded')!=='true'; more.setAttribute('aria-expanded',open); $('#exRest').hidden=!open; };
   $('#vFb').classList.add('show'); $('#vNext').onclick=()=>{VQ.i++;renderVocab();}; if(vs().dir==='rec')$('#vNext').focus();
 }
 function vocabToolbar(){

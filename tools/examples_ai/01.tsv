@@ -1,0 +1,208 @@
+# Kalimat contoh buatan AI (huruf kana saja, ditandai "Dibuat AI" di aplikasi).
+# Ditulis hanya untuk kata yang kalimat Tatoeba-nya kurang dari 3. Spasi antarfrasa (wakachigaki) seperti buku anak berhuruf kana.
+# Tanda | memisahkan partikel/kopula untuk romaji dan tidak ditampilkan.
+# Kolom: id_kosakata <TAB> kalimat <TAB> Inggris <TAB> Indonesia
+98bc6f72ae	あさごはん|を たべました|か。	Did you eat breakfast?	Kamu sudah sarapan?
+b3b4041c52	あさって また きます。	I will come again the day after tomorrow.	Lusa saya datang lagi.
+115ec83476	あした|は やすみ|です。	Tomorrow is a day off.	Besok libur.
+60dd63379e	トイレ|は あっち|です。	The toilet is over there.	Toiletnya di sebelah sana.
+a5aceb6426	まいあさ シャワー|を あびます。	I take a shower every morning.	Setiap pagi saya mandi pancuran.
+0509cb3b27	あぶない|ですよ。	That is dangerous.	Itu berbahaya.
+0509cb3b27	この みち|は あぶない|です。	This road is dangerous.	Jalan ini berbahaya.
+0509cb3b27	よる|の うみ|は あぶない|です。	The sea at night is dangerous.	Laut di malam hari berbahaya.
+5d72771a3c	あめ|を ひとつ どうぞ。	Please have a piece of candy.	Silakan ambil satu permen.
+5d72771a3c	こども|は あめ|が すき|です。	Children like candy.	Anak-anak suka permen.
+6d4596ae46	いいえ、ちがいます。	No, that is not right.	Bukan, salah.
+9d8f862791	いち|から はじめましょう。	Let's start from one.	Mari mulai dari satu.
+2a7c4baf86	いつか|に あいましょう。	Let's meet on the fifth.	Mari bertemu tanggal lima.
+2a7c4baf86	いつかかん やすみました。	I took five days off.	Saya libur lima hari.
+9ac35c3990	りんご|を いつつ ください。	Five apples, please.	Tolong apelnya lima.
+1ff0529d03	いりぐち|は どこ|ですか。	Where is the entrance?	Pintu masuknya di mana?
+1ff0529d03	いりぐち|で まって います。	I am waiting at the entrance.	Saya menunggu di pintu masuk.
+1ff0529d03	えき|の いりぐち|は あちら|です。	The station entrance is over there.	Pintu masuk stasiun ada di sebelah sana.
+7a84208708	かさ|は いります|か。	Do you need an umbrella?	Perlu payung?
+7a84208708	おかね|が いります。	I need money.	Saya perlu uang.
+d2b2316e45	この ほん|は うすい|です。	This book is thin.	Buku ini tipis.
+57ed89b240	ひと|が おおぜい います。	There are a lot of people.	Ada banyak orang.
+57ed89b240	おおぜい|で うたいました。	We sang together in a big group.	Kami bernyanyi bersama banyak orang.
+6c4661d672	おくさん|は おげんき|ですか。	How is your wife?	Apa kabar istri Anda?
+75a36b034c	おてあらい|を かして ください。	May I use the restroom?	Boleh saya numpang ke toilet?
+b75778f0ce	おととし にほん|へ いきました。	I went to Japan the year before last.	Dua tahun lalu saya pergi ke Jepang.
+b75778f0ce	おととし|は さむかった|です。	It was cold the year before last.	Dua tahun lalu cuacanya dingin.
+b75778f0ce	あに|は おととし けっこんしました。	My older brother got married the year before last.	Kakak laki-laki saya menikah dua tahun lalu.
+03d7b15720	おばさん|は せんせい|です。	My aunt is a teacher.	Bibi saya guru.
+03d7b15720	おばさん|の いえ|に いきます。	I am going to my aunt's house.	Saya pergi ke rumah bibi.
+03d7b15720	おばさん|から てがみ|が きました。	A letter came from my aunt.	Ada surat dari bibi.
+7a073616e5	おべんとう|を たべましょう。	Let's eat our boxed lunches.	Ayo makan bekal.
+7a073616e5	これ|は わたし|の おべんとう|です。	This is my boxed lunch.	Ini bekal saya.
+7a073616e5	おべんとう|を もって いきます。	I take a boxed lunch with me.	Saya membawa bekal.
+ae5d1778d1	おまわりさん|に ききましょう。	Let's ask the police officer.	Ayo tanya pak polisi.
+d2546ac97b	この カレー|は からい|です。	This curry is spicy.	Kari ini pedas.
+6382448bd3	カレンダー|を かいました。	I bought a calendar.	Saya membeli kalender.
+0b36c8d6c6	きいろい はな|が すき|です。	I like yellow flowers.	Saya suka bunga kuning.
+7d1cf1538b	へや|が きたない|です。	The room is dirty.	Kamarnya kotor.
+8f81565ad7	きゅうじ|に ねます。	I go to bed at nine.	Saya tidur jam sembilan.
+8f81565ad7	いもうと|は きゅうさい|です。	My younger sister is nine years old.	Adik perempuan saya berumur sembilan tahun.
+8f81565ad7	きゅうばん|の バス|に のります。	I take the number nine bus.	Saya naik bus nomor sembilan.
+20a1278928	くつした|を はきます。	I put on socks.	Saya memakai kaus kaki.
+eec0f93991	きょう|は くもり|です。	It is cloudy today.	Hari ini mendung.
+eec0f93991	あした|は くもり|でしょう。	It will probably be cloudy tomorrow.	Besok mungkin mendung.
+c34fdb6092	ごご|から くもる|でしょう。	It will probably cloud over in the afternoon.	Mulai siang mungkin akan mendung.
+5538df2bce	さとう|を ひゃく|グラム ください。	A hundred grams of sugar, please.	Tolong gulanya seratus gram.
+5538df2bce	この にく|は なん|グラム|ですか。	How many grams is this meat?	Daging ini berapa gram?
+5538df2bce	ごひゃく|グラム|で せんえん|です。	Five hundred grams is a thousand yen.	Lima ratus gram harganya seribu yen.
+47c1fdbe2f	ごにん|で きました。	Five of us came.	Kami datang berlima.
+47c1fdbe2f	ごがつ|は あたたかい|です。	May is warm.	Bulan Mei hangat.
+402eb0d21f	こうばん|は あそこ|です。	The police box is over there.	Pos polisinya di sana.
+f114f6f499	ここのか|に かえります。	I will go home on the ninth.	Saya pulang tanggal sembilan.
+f114f6f499	ここのか|は にちようび|です。	The ninth is a Sunday.	Tanggal sembilan hari Minggu.
+f114f6f499	ここのかかん りょこうしました。	I traveled for nine days.	Saya bepergian selama sembilan hari.
+cff3c57405	りんご|が ここのつ あります。	There are nine apples.	Ada sembilan buah apel.
+cff3c57405	あめ|を ここのつ かいました。	I bought nine pieces of candy.	Saya membeli sembilan permen.
+cff3c57405	いす|が ここのつ あります。	There are nine chairs.	Ada sembilan kursi.
+a9191729e3	ごちそうさま|でした。	Thank you for the meal.	Terima kasih atas makanannya.
+0a65b39cf7	こんにちは、おげんき|ですか。	Hello, how are you?	Selamat siang, apa kabar?
+0a65b39cf7	みなさん、こんにちは。	Hello, everyone.	Selamat siang, semuanya.
+6c0551dd8a	こんばんは、さむい|ですね。	Good evening. It is cold, isn't it?	Selamat malam, dingin, ya.
+6c0551dd8a	せんせい、こんばんは。	Good evening, teacher.	Selamat malam, Bu Guru.
+0a1f511640	さようなら、また あした。	Goodbye, see you tomorrow.	Selamat tinggal, sampai besok.
+0a1f511640	みなさん、さようなら。	Goodbye, everyone.	Selamat tinggal, semuanya.
+45c705d5b2	さらいねん だいがく|に はいります。	I will enter university the year after next.	Dua tahun lagi saya masuk universitas.
+45c705d5b2	あね|は さらいねん けっこんします。	My older sister will get married the year after next.	Kakak perempuan saya menikah dua tahun lagi.
+5cb07674a3	りんご|を さんこ かいました。	I bought three apples.	Saya membeli tiga buah apel.
+5cb07674a3	さんじ|に あいましょう。	Let's meet at three.	Mari bertemu jam tiga.
+da4b805e0b	しがつ|は はる|です。	April is spring.	Bulan April musim semi.
+da4b805e0b	いち、に、さん、し、ご。	One, two, three, four, five.	Satu, dua, tiga, empat, lima.
+da4b805e0b	しがつ|に がっこう|が はじまります。	School starts in April.	Sekolah dimulai bulan April.
+178469ba7a	としょかん|は しずか|です。	The library is quiet.	Perpustakaan itu tenang.
+988db98632	しちがつ|は なつ|です。	July is summer.	Bulan Juli musim panas.
+988db98632	しちじ|に あさごはん|を たべます。	I eat breakfast at seven.	Saya sarapan jam tujuh.
+988db98632	いま しちじ|です。	It is seven o'clock now.	Sekarang jam tujuh.
+8e6c15bef9	シートベルト|を しめます。	I fasten my seat belt.	Saya memasang sabuk pengaman.
+8e6c15bef9	あかい ネクタイ|を しめます。	I put on a red tie.	Saya memakai dasi merah.
+8e6c15bef9	きもの|の おび|を しめる。	I tie the sash of the kimono.	Saya mengikat sabuk kimono.
+db9f5d4422	じゅうじ|に ねます。	I go to bed at ten.	Saya tidur jam sepuluh.
+db9f5d4422	じゅうがつ|は すずしい|です。	October is cool.	Bulan Oktober sejuk.
+db9f5d4422	いち|から じゅう|まで かぞえました。	I counted from one to ten.	Saya menghitung dari satu sampai sepuluh.
+50525927ee	この かばん|は じょうぶ|です。	This bag is sturdy.	Tas ini kuat.
+9476d7966d	しょうゆ|を とって ください。	Please pass the soy sauce.	Tolong ambilkan kecap asin.
+9476d7966d	さかな|に しょうゆ|を かけます。	I pour soy sauce on the fish.	Saya menuangkan kecap asin ke ikan.
+44d9d70862	すいようび|に テスト|が あります。	There is a test on Wednesday.	Hari Rabu ada ujian.
+67f5908e10	きょう|は すずしい|ですね。	It is cool today, isn't it?	Hari ini sejuk, ya.
+508131fe89	スリッパ|を どうぞ。	Here are some slippers.	Silakan pakai sandal rumah.
+b48d0c99d4	せっけん|が ありません。	There is no soap.	Sabunnya tidak ada.
+9d432ac114	ちち|は せびろ|を きて います。	My father is wearing a suit.	Ayah memakai jas.
+1729d60f09	この ほん|は せんえん|です。	This book is a thousand yen.	Buku ini seribu yen.
+1729d60f09	せんにん|の ひと|が きました。	A thousand people came.	Seribu orang datang.
+1729d60f09	せんえん かして ください。	Please lend me a thousand yen.	Tolong pinjami saya seribu yen.
+992fc07339	たいしかん|は どこ|ですか。	Where is the embassy?	Kedutaan besarnya di mana?
+3d12036023	ちゃわん|を あらいます。	I wash the rice bowls.	Saya mencuci mangkuk nasi.
+3d12036023	あおい ちゃわん|を かいました。	I bought a blue rice bowl.	Saya membeli mangkuk nasi biru.
+d33540fe8e	では、また あした。	Well then, see you tomorrow.	Kalau begitu, sampai besok.
+d33540fe8e	では、はじめましょう。	Well then, let's begin.	Kalau begitu, mari kita mulai.
+d33540fe8e	では、いただきます。	Well then, let's eat.	Kalau begitu, selamat makan.
+93b9cec3d4	やまだ|です。どうぞ よろしく。	I am Yamada. Pleased to meet you.	Saya Yamada. Senang berkenalan.
+e8579084ba	とおか|に しけん|が あります。	There is an exam on the tenth.	Tanggal sepuluh ada ujian.
+e8579084ba	とおかかん にほん|に います。	I will be in Japan for ten days.	Saya berada di Jepang selama sepuluh hari.
+e8579084ba	きょう|は とおか|です。	Today is the tenth.	Hari ini tanggal sepuluh.
+978a2cefa5	ときどき テニス|を します。	I sometimes play tennis.	Kadang-kadang saya bermain tenis.
+3669c65744	とりにく|を かいました。	I bought chicken.	Saya membeli daging ayam.
+b21477c7db	どれ|が いい|ですか。	Which one would you like?	Yang mana yang bagus?
+07a4101167	よる いぬ|が なきます。	The dog barks at night.	Anjing menggonggong di malam hari.
+04015c3825	よく かぎ|を なくします。	I often lose my keys.	Saya sering kehilangan kunci.
+e65bf7ad23	みかん|を ななつ かいました。	I bought seven mandarin oranges.	Saya membeli tujuh buah jeruk.
+e65bf7ad23	むすめ|は ななつ|です。	My daughter is seven years old.	Anak perempuan saya berumur tujuh tahun.
+e65bf7ad23	たまご|が ななつ あります。	There are seven eggs.	Ada tujuh butir telur.
+75ed3c3b2b	なのか|は どようび|です。	The seventh is a Saturday.	Tanggal tujuh hari Sabtu.
+75ed3c3b2b	なのかかん やすみました。	I was off for seven days.	Saya libur tujuh hari.
+34108268e1	りんご|を にこ ください。	Two apples, please.	Tolong apelnya dua.
+c17f97fafc	この まち|は にぎやか|です。	This town is lively.	Kota ini ramai.
+2f01adebd7	おちゃ|が ぬるい|です。	The tea is lukewarm.	Tehnya suam-suam kuku.
+5cc1dad1e8	はいざら|は あります|か。	Is there an ashtray?	Ada asbak?
+645e1e3b4d	はがき|を かきました。	I wrote a postcard.	Saya menulis kartu pos.
+7ce7f7d305	はし|で たべます。	I eat with chopsticks.	Saya makan dengan sumpit.
+a2c1e54c17	はじめまして、やまだ|です。	How do you do? I am Yamada.	Salam kenal, saya Yamada.
+c65a346458	あに|は はたち|です。	My older brother is twenty years old.	Kakak laki-laki saya berumur dua puluh tahun.
+c65a346458	はたち|の おいわい|を しました。	We celebrated turning twenty.	Kami merayakan ulang tahun kedua puluh.
+c65a346458	らいねん はたち|に なります。	I will turn twenty next year.	Tahun depan saya berumur dua puluh tahun.
+6eeff514e0	はちじ|に おきます。	I get up at eight.	Saya bangun jam delapan.
+6eeff514e0	はちがつ|は あつい|です。	August is hot.	Bulan Agustus panas.
+6eeff514e0	はちにん きました。	Eight people came.	Delapan orang datang.
+153de06669	はつか|に あいましょう。	Let's meet on the twentieth.	Mari bertemu tanggal dua puluh.
+153de06669	はつか|は かようび|です。	The twentieth is a Tuesday.	Tanggal dua puluh hari Selasa.
+406d15f6e9	あの くるま|は はやい|です。	That car is fast.	Mobil itu cepat.
+f47c4aee42	きって|を はります。	I put a stamp on it.	Saya menempelkan perangko.
+f47c4aee42	かべ|に ポスター|を はります。	I put up a poster on the wall.	Saya menempelkan poster di dinding.
+3be88666ba	あした|は はれる|でしょう。	It will probably be sunny tomorrow.	Besok mungkin cerah.
+246b5ae84d	ばんごはん|は なん|ですか。	What is for dinner?	Makan malamnya apa?
+246b5ae84d	かぞく|と ばんごはん|を たべます。	I eat dinner with my family.	Saya makan malam bersama keluarga.
+a1cda8cb11	ケーキ|を はんぶん ください。	Half of the cake, please.	Tolong kuenya separuh.
+3554fb81b8	ひとつき にほん|に いました。	I was in Japan for a month.	Saya berada di Jepang selama sebulan.
+3554fb81b8	ひとつき|に いっかい かえります。	I go home once a month.	Saya pulang sebulan sekali.
+3554fb81b8	ひとつき やすみました。	I took a month off.	Saya libur sebulan.
+7a9ce8e2df	あした|は ひま|ですか。	Are you free tomorrow?	Besok kamu senggang?
+7a9ce8e2df	ひま|な とき ほん|を よみます。	I read books in my free time.	Saat senggang saya membaca buku.
+13696bc9b5	りんご|は ひとつ ひゃくえん|です。	Apples are a hundred yen each.	Apel harganya seratus yen sebuah.
+13696bc9b5	ひゃく|まで かぞえました。	I counted to a hundred.	Saya menghitung sampai seratus.
+13696bc9b5	そふ|は ひゃくさい|です。	My grandfather is a hundred years old.	Kakek saya berumur seratus tahun.
+0b492c3209	ひるごはん|を たべましょう。	Let's eat lunch.	Ayo makan siang.
+71e2aefb9d	フォーク|を ください。	A fork, please.	Tolong minta garpu.
+71e2aefb9d	ナイフ|と フォーク|で たべます。	I eat with a knife and fork.	Saya makan dengan pisau dan garpu.
+c518fb9116	ぶたにく|は たべません。	I do not eat pork.	Saya tidak makan daging babi.
+750786cc55	ふつか やすみました。	I took two days off.	Saya libur dua hari.
+750786cc55	ふつか|は げつようび|です。	The second is a Monday.	Tanggal dua hari Senin.
+4162724f9a	ふとい ペン|を ください。	A thick pen, please.	Tolong minta pulpen yang tebal.
+4162724f9a	この き|は ふとい|です。	This tree is thick.	Pohon ini besar batangnya.
+619dae70e9	わたし|は うた|が へた|です。	I am bad at singing.	Saya tidak pandai bernyanyi.
+db38ebd955	ペット|が います|か。	Do you have a pet?	Kamu punya hewan peliharaan?
+785adc4f9d	この みち|は ほそい|です。	This road is narrow.	Jalan ini sempit.
+785adc4f9d	ほそい ペン|が いい|です。	A thin pen is better.	Pulpen yang tipis lebih baik.
+771fbe6b4d	まいげつ ほん|を かいます。	I buy books every month.	Setiap bulan saya membeli buku.
+771fbe6b4d	まいげつ りょこうします。	I travel every month.	Setiap bulan saya bepergian.
+83700909d4	まいねん にほん|へ いきます。	I go to Japan every year.	Setiap tahun saya pergi ke Jepang.
+b19034ded1	この コーヒー|は まずい|です。	This coffee tastes bad.	Kopi ini tidak enak.
+b19034ded1	この みせ|の ラーメン|は まずい。	The ramen at this shop tastes bad.	Ramen di toko ini tidak enak.
+27f9d40392	マッチ|で ひ|を つけます。	I light a fire with a match.	Saya menyalakan api dengan korek api.
+a0ff0f67c8	この とけい|は いちまんえん|です。	This watch is ten thousand yen.	Jam ini sepuluh ribu yen.
+6318b0423a	まんねんひつ|で なまえ|を かきます。	I write my name with a fountain pen.	Saya menulis nama dengan pena tinta.
+1713d0bbe8	みっか ねて いました。	I was in bed for three days.	Saya berbaring sakit selama tiga hari.
+1713d0bbe8	みっか|は すいようび|です。	The third is a Wednesday.	Tanggal tiga hari Rabu.
+1713d0bbe8	みっかまえ|に きました。	I came three days ago.	Saya datang tiga hari yang lalu.
+bf44ddad08	むいか|に かえります。	I will go home on the sixth.	Saya pulang tanggal enam.
+bf44ddad08	むいかかん りょこうしました。	I traveled for six days.	Saya bepergian selama enam hari.
+bf44ddad08	きょう|は むいか|です。	Today is the sixth.	Hari ini tanggal enam.
+7ecc2c4bfc	たまご|を むっつ かいました。	I bought six eggs.	Saya membeli enam butir telur.
+7ecc2c4bfc	いす|が むっつ あります。	There are six chairs.	Ada enam kursi.
+7ecc2c4bfc	むすこ|は むっつ|です。	My son is six years old.	Anak laki-laki saya berumur enam tahun.
+72eb77e07a	めがね|を かけて います。	I am wearing glasses.	Saya memakai kacamata.
+72eb77e07a	めがね|は どこ|ですか。	Where are my glasses?	Kacamata saya di mana?
+72eb77e07a	あたらしい めがね|を かいました。	I bought new glasses.	Saya membeli kacamata baru.
+8d29f60b23	やおや|で やさい|を かいます。	I buy vegetables at the greengrocer.	Saya membeli sayur di toko sayur.
+ead1ae2736	この しけん|は やさしい|です。	This exam is easy.	Ujian ini mudah.
+62c4216674	みかん|が やっつ あります。	There are eight mandarin oranges.	Ada delapan buah jeruk.
+62c4216674	おさら|を やっつ ください。	Eight plates, please.	Tolong piringnya delapan.
+ae2b9f6d7e	ゆうはん|を つくります。	I make dinner.	Saya memasak makan malam.
+4f8e83945d	ようか|に しけん|が あります。	There is an exam on the eighth.	Tanggal delapan ada ujian.
+4f8e83945d	ようか|は もくようび|です。	The eighth is a Thursday.	Tanggal delapan hari Kamis.
+4f8e83945d	ようかかん やすみ|でした。	We had eight days off.	Kami libur delapan hari.
+222ae96df7	よっか|に あいましょう。	Let's meet on the fourth.	Mari bertemu tanggal empat.
+222ae96df7	よっか|は にちようび|です。	The fourth is a Sunday.	Tanggal empat hari Minggu.
+222ae96df7	よっか まって ください。	Please wait four days.	Tolong tunggu empat hari.
+1000ee441a	りんご|を よっつ ください。	Four apples, please.	Tolong apelnya empat.
+924572e50c	ラジカセ|で おんがく|を ききます。	I listen to music on a radio cassette player.	Saya mendengarkan musik dengan radio kaset.
+924572e50c	ふるい ラジカセ|が あります。	I have an old radio cassette player.	Saya punya radio kaset tua.
+a45af4ed89	りっぱ|な いえ|ですね。	What a splendid house.	Rumahnya megah, ya.
+dc7d39c7af	わたし|は りゅうがくせい|です。	I am an international student.	Saya mahasiswa asing.
+dc7d39c7af	りゅうがくせい|が おおぜい います。	There are many international students.	Ada banyak mahasiswa asing.
+92b3bb727e	テスト|は れいてん|でした。	I got zero on the test.	Nilai ujian saya nol.
+92b3bb727e	けさ|は れいど|でした。	It was zero degrees this morning.	Tadi pagi suhunya nol derajat.
+92b3bb727e	れい|から きゅう|まで かきます。	I write from zero to nine.	Saya menulis dari nol sampai sembilan.
+5fc0f979e6	ろうか|を はしらないで ください。	Please do not run in the hallway.	Tolong jangan berlari di lorong.
+5fc0f979e6	ろうか|で まって います。	I am waiting in the hallway.	Saya menunggu di lorong.
+f9ccc7bfdf	ろくじ|に おきます。	I get up at six.	Saya bangun jam enam.
+f9ccc7bfdf	ろくがつ|は あめ|が おおい|です。	It rains a lot in June.	Bulan Juni sering hujan.
+f9ccc7bfdf	ろくにん きました。	Six people came.	Enam orang datang.
+38249a2dd2	しろい ワイシャツ|を かいました。	I bought a white dress shirt.	Saya membeli kemeja putih.
+d5c2e69813	わたくし|が やります。	I will do it.	Biar saya yang mengerjakan.
+d5c2e69813	わたくし|は やまだ|と もうします。	My name is Yamada.	Nama saya Yamada.
+

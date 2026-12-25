@@ -27,10 +27,13 @@ function pickWord(prefer){
 
 /* ---------- UI pemilih ---------- */
 // grid kana sesuai filter Menulis: warna = penguasaan menulis, angka = level panduan resmi
+// grid hanya romaji (tanpa huruf kana) supaya pemilihan tidak membocorkan bentuk yang akan ditulis
+const gridRomaji=r=>r.replace('pemanjang','panjang');
 function writeCell(k){
   if(!k) return '<div class="k" aria-hidden="true"></div>';
-  const lv=official(k.char), cur=k.char===W.item;
-  return `<button class="k m${mastery('write',k.char)} ${k.char.length>1?'y':''} ${cur?'sel':''}" data-c="${k.char}" aria-pressed="${cur}" aria-label="${k.char} ${esc(k.romaji)}, level ${lv}"><i class="lvn num">${lv}</i><span lang="ja">${k.char}</span><small>${esc(k.romaji.replace('tsu kecil','tsu kcl').replace('pemanjang','panjang'))}</small></button>`;
+  const lv=official(k.char), cur=k.char===W.item, r=gridRomaji(k.romaji), sp=r.indexOf(' ');
+  const lab=sp>0?`${esc(r.slice(0,sp))}<small>${esc(r.slice(sp+1))}</small>`:esc(r);
+  return `<button class="k m${mastery('write',k.char)} ${cur?'sel':''}" data-c="${k.char}" aria-pressed="${cur}" aria-label="${esc(k.romaji)}, ${k.script}, level ${lv}"><i class="lvn num">${lv}</i><span class="ro">${lab}</span></button>`;
 }
 function fillItemSelect(){
   const ids=writeIds(); if(!ids.includes(W.item)) W.item=nextId('write',ids);
@@ -41,7 +44,8 @@ function fillItemSelect(){
   }).join('');
   $$('#wGrid button.k').forEach(b=>b.onclick=()=>pickItem(b.dataset.c));
   const k=KANA_BY[W.item];
-  $('#wCur').innerHTML=k?`<span lang="ja">${k.char}</span> ${esc(k.romaji)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`:'Pilih kana';
+  $('#wCur').innerHTML=k?`<b>${esc(k.romaji)}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><small>${k.script}</small>`:'Pilih kana';
+  $('#wCur').setAttribute('aria-label',k?`Pilih kana, sekarang ${k.romaji} ${k.script}`:'Pilih kana');
 }
 function pickItem(id){ W.item=id; W.lvl=official(id); W.word=null; fillItemSelect(); renderWrite(); closePick(); }
 function openPick(){ document.body.classList.add('wpick-open'); $('#wPickBg').hidden=false; const s=$('#wGrid .k.sel'); s&&s.focus(); }
@@ -54,9 +58,12 @@ $$('#wLv button').forEach(b=>b.onclick=()=>{W.lvl=+b.dataset.l;W.word=null;rende
 segSet('#wTol','t',settings.tol);
 seg('#wTol',d=>{settings.tol=+d.t;saveSettings();});
 $('#wShowRef').onchange=()=>{const on=$('#wShowRef').checked;$('#wRef').style.visibility=on?'visible':'hidden';if(on&&!W.recorded)W.peeked=true;};
-// di HP pemilih level pindah ke atas kotak menulis
-const mqMobile=matchMedia('(max-width:720px)');
-function placeLevelPicker(){ const wrap=$('#wLvWrap'); (mqMobile.matches?$('#wLvTop'):$('#wLvHome')).appendChild(wrap); }
+// <=820px (HP dan tablet tegak): level ke atas kartu, tangga level ke bawah kartu (setelah toleransi)
+const mqMobile=matchMedia('(max-width:820px)');
+function placeLevelPicker(){ const m=mqMobile.matches;
+  (m?$('#wLvTop'):$('#wLvHome')).appendChild($('#wLvWrap'));
+  (m?$('#wLadderBelow'):$('#wLadderHome')).appendChild($('#wLadderBox'));
+  if(!m) closePick(); }
 mqMobile.addEventListener('change',placeLevelPicker); placeLevelPicker();
 
 /* ---------- pencocokan goresan ---------- */

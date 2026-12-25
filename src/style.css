@@ -146,6 +146,12 @@ input.ans:focus{outline:2px solid var(--ink);outline-offset:1px;background:#fff}
 .fb .ex{margin-top:12px;font-size:14px;background:var(--bg);border-radius:8px;padding:12px}
 .fb .ex p+p{margin-top:2px}
 .fb .src{font-size:12px;color:var(--fg3);margin-top:8px}
+.fb .ex .exsrc{font-size:12px;color:var(--fg3);margin-top:4px}
+.fb .exmore{display:inline-flex;align-items:center;gap:4px;margin-top:8px;border:0;background:none;padding:4px 0;font-size:14px;color:var(--fg2);cursor:pointer}
+.fb .exmore:hover{color:var(--fg)}
+.fb .exmore svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .15s var(--ease)}
+.fb .exmore[aria-expanded=true] svg{transform:rotate(180deg)}
+.fb .exmore:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 .note{font-size:13px;color:var(--fg3);margin-top:16px;max-width:640px}
 .note code{font-size:12px;background:var(--raised);padding:1px 4px;border-radius:4px}
 .sum{text-align:left;max-width:420px;margin:0 auto}
@@ -218,10 +224,6 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 32px;font-size:12px;color:v
   .modes{padding:0 8px 16px 52px}
   .sheet{padding:16px}
   .ask .q b{font-size:30px}
-  #wLvTop{display:block;margin-bottom:16px}
-  #wLvTop h3{font-size:13px;font-weight:500;color:var(--fg3);margin:0 0 8px}
-  #wLvTop .lvdesc{display:none}
-  #wSet{margin-bottom:16px}
   .stage{padding:24px 16px}
   .glyph{font-size:104px}
   .word{font-size:30px}
@@ -242,20 +244,44 @@ body:not(.has-sync) .sync-only{display:none}
 .wset .seg button{padding:0 10px}
 #wGrid .kgrid{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
 #wGrid .kgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-#wGrid .k{height:52px;font-size:22px;position:relative;cursor:pointer;transition:transform .12s var(--ease)}
-#wGrid .k.y{font-size:18px}
+#wGrid .k{height:52px;position:relative;cursor:pointer;transition:transform .12s var(--ease)}
+#wGrid .k .ro{font-family:var(--ui);font-size:15px;font-weight:500;color:var(--fg);line-height:1.1;text-align:center}
+#wGrid .k .ro small{display:block;font-size:11px;font-weight:400;color:var(--fg2);margin-top:2px}
 #wGrid .k:active{transform:scale(.97)}
 #wGrid .k:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 #wGrid .k .lvn{position:absolute;top:3px;right:5px;font-style:normal;font-family:var(--ui);font-size:10px;color:var(--fg3);line-height:1}
 #wGrid .ghead{margin:4px 0 6px}
 #wNextItem{width:100%;justify-content:center;margin-top:4px}
 @media (max-width:820px){
-  .wcur{display:inline-flex;margin-bottom:12px;font-size:15px}
-  .wcur [lang=ja]{font-size:20px}
+  .wcur{display:inline-flex;align-items:center;gap:4px;margin-bottom:12px}
+  .wcur b{font-size:16px;font-weight:500}
+  .wcur small{font-size:12px;color:var(--fg3);margin-left:4px}
   .wcur svg{width:16px;height:16px}
+  #wLvTop{display:block;margin-bottom:16px}
+  #wLvTop h3{font-size:13px;font-weight:500;color:var(--fg3);margin:0 0 8px}
+  #wLvTop .lvdesc{display:none}
+  #wSet{margin-bottom:16px}
+  .write{row-gap:0}
   .wpick-close{display:inline-flex}
   .wpick{margin-top:0;position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:82vh;overflow-y:auto;background:var(--paper);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s}
   body.wpick-open .wpick{transform:none;visibility:visible;transition:transform .3s var(--ease)}
   .wpick-backdrop{position:fixed;inset:0;z-index:29;background:rgba(31,27,22,.28)}
   #wGrid .kgrid{max-width:420px}
+}
+
+/* ---------- Menulis: level dan toleransi di bawah kartu ---------- */
+.wmain{min-width:0}
+.wbelow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px 40px;margin-top:24px;padding:0 8px}
+.wbelow h3{font-size:13px;font-weight:500;color:var(--fg3);margin:0 0 8px}
+.wb-lv{flex:1 1 320px;min-width:0;max-width:520px}
+.wb-side{flex:0 1 240px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.wb-ref{max-width:240px}
+.wb-lv:empty,.wb-ladder:empty{display:none}
+.wladder h3{margin-top:24px}
+.wbelow .wladder h3{margin-top:0}
+#wLadderHome .wladder{margin-top:24px}
+@media (max-width:820px){
+  .wbelow{flex-direction:column;gap:24px}
+  .wb-side{flex:none;width:100%}
+  .wb-ref{max-width:none}
 }
