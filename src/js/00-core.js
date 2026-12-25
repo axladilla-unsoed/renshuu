@@ -40,15 +40,19 @@ const levelItems=(L,{quiz=false}={})=>KANA.filter(k=>k.script===L.script&&L.grou
 /* ---------- penyimpanan: lihat 01-store.js ---------- */
 
 /* ---------- pemilih set kana (dipakai Kuis, Flashcard, Menulis) ---------- */
-function kanaSetItems({quiz=false}={}){ const s=settings.kanaSet; return KANA.filter(k=>k.script===s.script&&s.groups.includes(k.group)&&!(quiz&&k.group==='khusus')); }
-function kanaPicker(el,{khusus=false}={},onChange){
-  const s=settings.kanaSet, gs=['dasar','dakuten','youon'].concat(khusus?['khusus']:[]);
+// filter kana per menu: 'kanaSet' (Kuis kana), 'flashSet' (Flashcard), 'writeSet' (Menulis).
+// Menu yang belum punya filter sendiri memakai filter Kuis kana sampai filternya diubah.
+const kset=key=>settings[key]||settings.kanaSet;
+function setKset(key,v){ settings[key]=v; saveSettings(); }
+function kanaSetItems({quiz=false,key='kanaSet'}={}){ const s=kset(key); return KANA.filter(k=>k.script===s.script&&s.groups.includes(k.group)&&!(quiz&&k.group==='khusus')); }
+function kanaPicker(el,{khusus=false,key='kanaSet'}={},onChange){
+  const s=structuredClone(kset(key)), gs=['dasar','dakuten','youon'].concat(khusus?['khusus']:[]);
   el.innerHTML=`<div class="seg" role="group" aria-label="Aksara">${['hiragana','katakana'].map(x=>`<button data-v="${x}" class="${s.script===x?'on':''}">${x==='hiragana'?'Hiragana':'Katakana'}</button>`).join('')}</div>
   <div class="seg" role="group" aria-label="Kelompok">${gs.map(g=>`<button data-g="${g}" aria-pressed="${s.groups.includes(g)}" class="${s.groups.includes(g)?'on':''}">${GROUP_LABEL[g]}</button>`).join('')}</div>`;
-  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ s.script=b.dataset.v; saveSettings(); kanaPicker(el,{khusus},onChange); onChange(); });
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ s.script=b.dataset.v; setKset(key,s); kanaPicker(el,{khusus,key},onChange); onChange(); });
   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, i=s.groups.indexOf(g);
     if(i>=0){ if(s.groups.filter(x=>gs.includes(x)).length<=1) return; s.groups.splice(i,1); } else s.groups.push(g);
-    saveSettings(); kanaPicker(el,{khusus},onChange); onChange(); });
+    setKset(key,s); kanaPicker(el,{khusus,key},onChange); onChange(); });
 }
 
 /* ---------- normalisasi romaji (dipakai kedua sisi) ---------- */

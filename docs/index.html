@@ -130,8 +130,6 @@ aside.panel h3:first-child{margin-top:0}
 .marks{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-family:var(--jp);font-size:16px;color:var(--shu);min-height:20px}
 .marks span.x{color:var(--fg3)}
 .ref{display:block;width:120px;height:120px;background:#fffefa;border:1px solid var(--guide);margin-top:8px}
-.itempick{display:flex;gap:8px}
-.itempick select{flex:1;min-width:0}
 
 /* ---------- Kuis ---------- */
 .stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px 24px;text-align:center;max-width:640px}
@@ -249,6 +247,33 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 32px;font-size:12px;color:v
 /* bagian sinkron hanya tampil bila server sinkron terdeteksi */
 body:not(.has-sync) .sync-only{display:none}
 
+/* ---------- Menulis: pemilih kana berbentuk grid ---------- */
+.wpick{margin-top:24px}
+.wpick-head{display:flex;align-items:center;justify-content:space-between}
+.wpick-head h3{margin:0!important}
+.wpick-close,.wcur{display:none}
+.wset{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:8px 0 12px}
+.wset .seg button{padding:0 10px}
+#wGrid .kgrid{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
+#wGrid .kgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#wGrid .k{height:52px;font-size:22px;position:relative;cursor:pointer;transition:transform .12s var(--ease)}
+#wGrid .k.y{font-size:18px}
+#wGrid .k:active{transform:scale(.97)}
+#wGrid .k:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#wGrid .k .lvn{position:absolute;top:3px;right:5px;font-style:normal;font-family:var(--ui);font-size:10px;color:var(--fg3);line-height:1}
+#wGrid .ghead{margin:4px 0 6px}
+#wNextItem{width:100%;justify-content:center;margin-top:4px}
+@media (max-width:820px){
+  .wcur{display:inline-flex;margin-bottom:12px;font-size:15px}
+  .wcur [lang=ja]{font-size:20px}
+  .wcur svg{width:16px;height:16px}
+  .wpick-close{display:inline-flex}
+  .wpick{margin-top:0;position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:82vh;overflow-y:auto;background:var(--paper);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s}
+  body.wpick-open .wpick{transform:none;visibility:visible;transition:transform .3s var(--ease)}
+  .wpick-backdrop{position:fixed;inset:0;z-index:29;background:rgba(31,27,22,.28)}
+  #wGrid .kgrid{max-width:420px}
+}
+
 </style>
 </head>
 <body>
@@ -290,9 +315,9 @@ body:not(.has-sync) .sync-only{display:none}
 
 <!-- ============ MENULIS ============ -->
 <section class="screen" id="write">
-  <div class="toolbar" id="wSet"></div>
   <div class="write">
     <div class="sheet">
+      <button class="btn sec wcur" id="wCur" aria-haspopup="dialog" aria-controls="wPick"></button>
       <div id="wLvTop"></div>
       <div class="ask">
         <div class="q" id="wQ"></div>
@@ -307,14 +332,19 @@ body:not(.has-sync) .sync-only{display:none}
       <div class="actions" id="wAct"></div>
     </div>
     <aside class="panel">
-      <h3>Item</h3>
-      <div class="itempick"><select id="wItem" aria-label="Pilih kana"></select><button class="btn sec" id="wNextItem">Berikutnya</button></div>
       <div id="wLvHome"><div id="wLvWrap">
         <h3>Level panduan</h3>
         <div class="lv" id="wLv"></div>
         <p class="lvnote" id="wLvNote"></p>
         <p class="lvdesc" id="wLvDesc"></p>
       </div></div>
+      <div class="wpick" id="wPick" role="dialog" aria-label="Pilih kana">
+        <div class="wpick-head"><h3>Pilih kana</h3><button class="btn sec icon wpick-close" id="wPickClose" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="wset" id="wSet"></div>
+        <div id="wGrid"></div>
+        <button class="btn sec" id="wNextItem">Berikutnya</button>
+      </div>
+      <div class="wpick-backdrop" id="wPickBg" hidden></div>
       <h3>Tangga level item ini</h3>
       <div class="ladder" id="wLadder"></div>
       <h3>Toleransi</h3>
@@ -485,15 +515,19 @@ const levelItems=(L,{quiz=false}={})=>KANA.filter(k=>k.script===L.script&&L.grou
 /* ---------- penyimpanan: lihat 01-store.js ---------- */
 
 /* ---------- pemilih set kana (dipakai Kuis, Flashcard, Menulis) ---------- */
-function kanaSetItems({quiz=false}={}){ const s=settings.kanaSet; return KANA.filter(k=>k.script===s.script&&s.groups.includes(k.group)&&!(quiz&&k.group==='khusus')); }
-function kanaPicker(el,{khusus=false}={},onChange){
-  const s=settings.kanaSet, gs=['dasar','dakuten','youon'].concat(khusus?['khusus']:[]);
+// filter kana per menu: 'kanaSet' (Kuis kana), 'flashSet' (Flashcard), 'writeSet' (Menulis).
+// Menu yang belum punya filter sendiri memakai filter Kuis kana sampai filternya diubah.
+const kset=key=>settings[key]||settings.kanaSet;
+function setKset(key,v){ settings[key]=v; saveSettings(); }
+function kanaSetItems({quiz=false,key='kanaSet'}={}){ const s=kset(key); return KANA.filter(k=>k.script===s.script&&s.groups.includes(k.group)&&!(quiz&&k.group==='khusus')); }
+function kanaPicker(el,{khusus=false,key='kanaSet'}={},onChange){
+  const s=structuredClone(kset(key)), gs=['dasar','dakuten','youon'].concat(khusus?['khusus']:[]);
   el.innerHTML=`<div class="seg" role="group" aria-label="Aksara">${['hiragana','katakana'].map(x=>`<button data-v="${x}" class="${s.script===x?'on':''}">${x==='hiragana'?'Hiragana':'Katakana'}</button>`).join('')}</div>
   <div class="seg" role="group" aria-label="Kelompok">${gs.map(g=>`<button data-g="${g}" aria-pressed="${s.groups.includes(g)}" class="${s.groups.includes(g)?'on':''}">${GROUP_LABEL[g]}</button>`).join('')}</div>`;
-  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ s.script=b.dataset.v; saveSettings(); kanaPicker(el,{khusus},onChange); onChange(); });
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ s.script=b.dataset.v; setKset(key,s); kanaPicker(el,{khusus,key},onChange); onChange(); });
   el.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ const g=b.dataset.g, i=s.groups.indexOf(g);
     if(i>=0){ if(s.groups.filter(x=>gs.includes(x)).length<=1) return; s.groups.splice(i,1); } else s.groups.push(g);
-    saveSettings(); kanaPicker(el,{khusus},onChange); onChange(); });
+    setKset(key,s); kanaPicker(el,{khusus,key},onChange); onChange(); });
 }
 
 /* ---------- normalisasi romaji (dipakai kedua sisi) ---------- */
@@ -685,7 +719,7 @@ function levelDesc(L){
   const n=levelItems(L).length, sp=levelItems(L).filter(k=>k.group==='khusus').map(k=>k.char).join(' ');
   return `${n} kana${sp?', termasuk '+sp:''}`;
 }
-function applyLevelSet(L){ if(L.script){ settings.kanaSet={script:L.script,groups:L.groups.slice()}; saveSettings(); } }
+function applyLevelSet(L){ if(L.script){ ['kanaSet','flashSet','writeSet'].forEach(key=>settings[key]={script:L.script,groups:L.groups.slice()}); saveSettings(); } }
 let openLevel=null;
 SCREENS.home=()=>{
   const R=recLevel();
@@ -772,7 +806,7 @@ seg('#qDir',d=>{Q.dir=d.d;settings.quizDir=d.d;saveSettings();newDeck();renderQu
 const F={kind:'kana',queue:[],cur:null,done:0,wrongs:new Set(),total:0,sig:''};
 function fCards(){
   if(F.kind==='vocab'){ const c=settings.vocab.cat, ids=VOCAB.filter(v=>c==='all'||v.category===c).map(v=>v.id); return {t:'vocab',ids}; }
-  return {t:'read',ids:kanaSetItems({quiz:true}).map(k=>k.char)};
+  return {t:'read',ids:kanaSetItems({quiz:true,key:'flashSet'}).map(k=>k.char)};
 }
 function fNew(){ const {t,ids}=fCards(); F.queue=pickDeck(t,ids,10); F.total=F.queue.length; F.done=0; F.wrongs=new Set(); F.sig=F.kind+setSig()+settings.vocab.cat; $('#fNote').textContent='Salah: kartu ditawarkan lagi di sesi ini. Benar: naik satu kotak dan disimpan lebih lama sebelum ditawarkan lagi'; }
 function fFace(id){
@@ -814,7 +848,7 @@ SCREENS.flash=(o)=>{
   const hasV=VOCAB.length>0;
   $('#fKind').hidden=!hasV; $('#fKind').parentElement.hidden=!hasV; segSet('#fKind','k',F.kind);
   if(F.kind==='vocab'){ $('#fSet').innerHTML=vocabCatSelect('fCat'); $('#fCat').onchange=e=>{settings.vocab.cat=e.target.value;saveSettings();fNew();renderFlash();}; }
-  else kanaPicker($('#fSet'),{},()=>{fNew();renderFlash();});
+  else kanaPicker($('#fSet'),{key:'flashSet'},()=>{fNew();renderFlash();});
   if(o.fresh||o.vocabLevel||!F.total||F.sig!==F.kind+setSig()+settings.vocab.cat) fNew();
   renderFlash();
 };
@@ -833,7 +867,7 @@ const W={item:null,lvl:1,word:null,cellIdx:0,strokeIdx:0,cells:[],rejects:0,done
 const official=id=>getSt('write',id)?.guideLevel||1;
 const itemCells=id=>[...id];
 const isSmallCell=ch=>SMALL.includes(ch);
-const writeIds=()=>kanaSetItems().map(k=>k.char);
+const writeIds=()=>kanaSetItems({key:'writeSet'}).map(k=>k.char);
 
 /* ---------- unit kata level 5 ---------- */
 // pecah kata kana menjadi unit item (youon = 2 karakter, sisanya 1)
@@ -848,12 +882,29 @@ function pickWord(prefer){
 }
 
 /* ---------- UI pemilih ---------- */
+// grid kana sesuai filter Menulis: warna = penguasaan menulis, angka = level panduan resmi
+function writeCell(k){
+  if(!k) return '<div class="k" aria-hidden="true"></div>';
+  const lv=official(k.char), cur=k.char===W.item;
+  return `<button class="k m${mastery('write',k.char)} ${k.char.length>1?'y':''} ${cur?'sel':''}" data-c="${k.char}" aria-pressed="${cur}" aria-label="${k.char} ${esc(k.romaji)}, level ${lv}"><i class="lvn num">${lv}</i><span lang="ja">${k.char}</span><small>${esc(k.romaji.replace('tsu kecil','tsu kcl').replace('pemanjang','panjang'))}</small></button>`;
+}
 function fillItemSelect(){
   const ids=writeIds(); if(!ids.includes(W.item)) W.item=nextId('write',ids);
-  $('#wItem').innerHTML=ids.map(id=>`<option value="${id}" ${id===W.item?'selected':''}>${id}  ${KANA_BY[id].romaji} · level ${official(id)}</option>`).join('');
+  const s=kset('writeSet'), its=KANA.filter(k=>k.script===s.script);
+  $('#wGrid').innerHTML=['dasar','dakuten','youon','khusus'].filter(g=>s.groups.includes(g)).map(g=>{
+    const items=its.filter(k=>k.group===g), cells=g==='dasar'?gojuonCells(items):items;
+    return `<p class="ghead">${GROUP_LABEL[g]}</p><div class="kgrid ${g==='youon'||g==='khusus'?'c3':''}">${cells.map(writeCell).join('')}</div>`;
+  }).join('');
+  $$('#wGrid button.k').forEach(b=>b.onclick=()=>pickItem(b.dataset.c));
+  const k=KANA_BY[W.item];
+  $('#wCur').innerHTML=k?`<span lang="ja">${k.char}</span> ${esc(k.romaji)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`:'Pilih kana';
 }
-$('#wItem').onchange=e=>{W.item=e.target.value;W.lvl=official(W.item);W.word=null;renderWrite();};
-$('#wNextItem').onclick=()=>{W.item=nextId('write',writeIds(),W.item);W.lvl=official(W.item);W.word=null;fillItemSelect();renderWrite();};
+function pickItem(id){ W.item=id; W.lvl=official(id); W.word=null; fillItemSelect(); renderWrite(); closePick(); }
+function openPick(){ document.body.classList.add('wpick-open'); $('#wPickBg').hidden=false; const s=$('#wGrid .k.sel'); s&&s.focus(); }
+function closePick(){ document.body.classList.remove('wpick-open'); $('#wPickBg').hidden=true; }
+$('#wCur').onclick=openPick; $('#wPickClose').onclick=closePick; $('#wPickBg').onclick=closePick;
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('wpick-open')) closePick(); });
+$('#wNextItem').onclick=()=>pickItem(nextId('write',writeIds(),W.item));
 $('#wLv').innerHTML=[1,2,3,4,5].map(n=>`<button data-l="${n}" aria-label="Level ${n}">${n}</button>`).join('');
 $$('#wLv button').forEach(b=>b.onclick=()=>{W.lvl=+b.dataset.l;W.word=null;renderWrite();});
 segSet('#wTol','t',settings.tol);
@@ -1093,8 +1144,9 @@ $('#wAnim').onclick=()=>{ const c=W.cells[W.cellIdx]; if(!c) return; const P=KVG
 addEventListener('resize',()=>W.cells.forEach(c=>c.fit&&c.fit()));
 
 SCREENS.write=(o)=>{
-  if(o.item&&!writeIds().includes(o.item)){ const k=KANA_BY[o.item]; settings.kanaSet.script=k.script; if(!settings.kanaSet.groups.includes(k.group)) settings.kanaSet.groups.push(k.group); saveSettings(); }
-  kanaPicker($('#wSet'),{khusus:true},()=>{ W.item=nextId('write',writeIds()); W.lvl=official(W.item); W.word=null; fillItemSelect(); renderWrite(); });
+  closePick();
+  if(o.item&&!writeIds().includes(o.item)){ const k=KANA_BY[o.item], s=structuredClone(kset('writeSet')); s.script=k.script; if(!s.groups.includes(k.group)) s.groups.push(k.group); setKset('writeSet',s); }
+  kanaPicker($('#wSet'),{khusus:true,key:'writeSet'},()=>{ W.item=nextId('write',writeIds()); W.lvl=official(W.item); W.word=null; fillItemSelect(); renderWrite(); });
   if(o.fresh||!W.item||!writeIds().includes(W.item)){ W.item=nextId('write',writeIds()); W.lvl=official(W.item); }
   if(o.item){ W.item=o.item; W.lvl=official(W.item); }
   if(o.word){ W.lvl=5; }

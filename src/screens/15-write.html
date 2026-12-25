@@ -1,8 +1,8 @@
 <!-- ============ MENULIS ============ -->
 <section class="screen" id="write">
-  <div class="toolbar" id="wSet"></div>
   <div class="write">
     <div class="sheet">
+      <button class="btn sec wcur" id="wCur" aria-haspopup="dialog" aria-controls="wPick"></button>
       <div id="wLvTop"></div>
       <div class="ask">
         <div class="q" id="wQ"></div>
@@ -17,14 +17,19 @@
       <div class="actions" id="wAct"></div>
     </div>
     <aside class="panel">
-      <h3>Item</h3>
-      <div class="itempick"><select id="wItem" aria-label="Pilih kana"></select><button class="btn sec" id="wNextItem">Berikutnya</button></div>
       <div id="wLvHome"><div id="wLvWrap">
         <h3>Level panduan</h3>
         <div class="lv" id="wLv"></div>
         <p class="lvnote" id="wLvNote"></p>
         <p class="lvdesc" id="wLvDesc"></p>
       </div></div>
+      <div class="wpick" id="wPick" role="dialog" aria-label="Pilih kana">
+        <div class="wpick-head"><h3>Pilih kana</h3><button class="btn sec icon wpick-close" id="wPickClose" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="wset" id="wSet"></div>
+        <div id="wGrid"></div>
+        <button class="btn sec" id="wNextItem">Berikutnya</button>
+      </div>
+      <div class="wpick-backdrop" id="wPickBg" hidden></div>
       <h3>Tangga level item ini</h3>
       <div class="ladder" id="wLadder"></div>
       <h3>Toleransi</h3>

@@ -11,7 +11,7 @@ const W={item:null,lvl:1,word:null,cellIdx:0,strokeIdx:0,cells:[],rejects:0,done
 const official=id=>getSt('write',id)?.guideLevel||1;
 const itemCells=id=>[...id];
 const isSmallCell=ch=>SMALL.includes(ch);
-const writeIds=()=>kanaSetItems().map(k=>k.char);
+const writeIds=()=>kanaSetItems({key:'writeSet'}).map(k=>k.char);
 
 /* ---------- unit kata level 5 ---------- */
 // pecah kata kana menjadi unit item (youon = 2 karakter, sisanya 1)
@@ -26,12 +26,29 @@ function pickWord(prefer){
 }
 
 /* ---------- UI pemilih ---------- */
+// grid kana sesuai filter Menulis: warna = penguasaan menulis, angka = level panduan resmi
+function writeCell(k){
+  if(!k) return '<div class="k" aria-hidden="true"></div>';
+  const lv=official(k.char), cur=k.char===W.item;
+  return `<button class="k m${mastery('write',k.char)} ${k.char.length>1?'y':''} ${cur?'sel':''}" data-c="${k.char}" aria-pressed="${cur}" aria-label="${k.char} ${esc(k.romaji)}, level ${lv}"><i class="lvn num">${lv}</i><span lang="ja">${k.char}</span><small>${esc(k.romaji.replace('tsu kecil','tsu kcl').replace('pemanjang','panjang'))}</small></button>`;
+}
 function fillItemSelect(){
   const ids=writeIds(); if(!ids.includes(W.item)) W.item=nextId('write',ids);
-  $('#wItem').innerHTML=ids.map(id=>`<option value="${id}" ${id===W.item?'selected':''}>${id}  ${KANA_BY[id].romaji} · level ${official(id)}</option>`).join('');
+  const s=kset('writeSet'), its=KANA.filter(k=>k.script===s.script);
+  $('#wGrid').innerHTML=['dasar','dakuten','youon','khusus'].filter(g=>s.groups.includes(g)).map(g=>{
+    const items=its.filter(k=>k.group===g), cells=g==='dasar'?gojuonCells(items):items;
+    return `<p class="ghead">${GROUP_LABEL[g]}</p><div class="kgrid ${g==='youon'||g==='khusus'?'c3':''}">${cells.map(writeCell).join('')}</div>`;
+  }).join('');
+  $$('#wGrid button.k').forEach(b=>b.onclick=()=>pickItem(b.dataset.c));
+  const k=KANA_BY[W.item];
+  $('#wCur').innerHTML=k?`<span lang="ja">${k.char}</span> ${esc(k.romaji)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`:'Pilih kana';
 }
-$('#wItem').onchange=e=>{W.item=e.target.value;W.lvl=official(W.item);W.word=null;renderWrite();};
-$('#wNextItem').onclick=()=>{W.item=nextId('write',writeIds(),W.item);W.lvl=official(W.item);W.word=null;fillItemSelect();renderWrite();};
+function pickItem(id){ W.item=id; W.lvl=official(id); W.word=null; fillItemSelect(); renderWrite(); closePick(); }
+function openPick(){ document.body.classList.add('wpick-open'); $('#wPickBg').hidden=false; const s=$('#wGrid .k.sel'); s&&s.focus(); }
+function closePick(){ document.body.classList.remove('wpick-open'); $('#wPickBg').hidden=true; }
+$('#wCur').onclick=openPick; $('#wPickClose').onclick=closePick; $('#wPickBg').onclick=closePick;
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('wpick-open')) closePick(); });
+$('#wNextItem').onclick=()=>pickItem(nextId('write',writeIds(),W.item));
 $('#wLv').innerHTML=[1,2,3,4,5].map(n=>`<button data-l="${n}" aria-label="Level ${n}">${n}</button>`).join('');
 $$('#wLv button').forEach(b=>b.onclick=()=>{W.lvl=+b.dataset.l;W.word=null;renderWrite();});
 segSet('#wTol','t',settings.tol);
@@ -271,8 +288,9 @@ $('#wAnim').onclick=()=>{ const c=W.cells[W.cellIdx]; if(!c) return; const P=KVG
 addEventListener('resize',()=>W.cells.forEach(c=>c.fit&&c.fit()));
 
 SCREENS.write=(o)=>{
-  if(o.item&&!writeIds().includes(o.item)){ const k=KANA_BY[o.item]; settings.kanaSet.script=k.script; if(!settings.kanaSet.groups.includes(k.group)) settings.kanaSet.groups.push(k.group); saveSettings(); }
-  kanaPicker($('#wSet'),{khusus:true},()=>{ W.item=nextId('write',writeIds()); W.lvl=official(W.item); W.word=null; fillItemSelect(); renderWrite(); });
+  closePick();
+  if(o.item&&!writeIds().includes(o.item)){ const k=KANA_BY[o.item], s=structuredClone(kset('writeSet')); s.script=k.script; if(!s.groups.includes(k.group)) s.groups.push(k.group); setKset('writeSet',s); }
+  kanaPicker($('#wSet'),{khusus:true,key:'writeSet'},()=>{ W.item=nextId('write',writeIds()); W.lvl=official(W.item); W.word=null; fillItemSelect(); renderWrite(); });
   if(o.fresh||!W.item||!writeIds().includes(W.item)){ W.item=nextId('write',writeIds()); W.lvl=official(W.item); }
   if(o.item){ W.item=o.item; W.lvl=official(W.item); }
   if(o.word){ W.lvl=5; }

@@ -2,7 +2,7 @@
 const F={kind:'kana',queue:[],cur:null,done:0,wrongs:new Set(),total:0,sig:''};
 function fCards(){
   if(F.kind==='vocab'){ const c=settings.vocab.cat, ids=VOCAB.filter(v=>c==='all'||v.category===c).map(v=>v.id); return {t:'vocab',ids}; }
-  return {t:'read',ids:kanaSetItems({quiz:true}).map(k=>k.char)};
+  return {t:'read',ids:kanaSetItems({quiz:true,key:'flashSet'}).map(k=>k.char)};
 }
 function fNew(){ const {t,ids}=fCards(); F.queue=pickDeck(t,ids,10); F.total=F.queue.length; F.done=0; F.wrongs=new Set(); F.sig=F.kind+setSig()+settings.vocab.cat; $('#fNote').textContent='Salah: kartu ditawarkan lagi di sesi ini. Benar: naik satu kotak dan disimpan lebih lama sebelum ditawarkan lagi'; }
 function fFace(id){
@@ -44,7 +44,7 @@ SCREENS.flash=(o)=>{
   const hasV=VOCAB.length>0;
   $('#fKind').hidden=!hasV; $('#fKind').parentElement.hidden=!hasV; segSet('#fKind','k',F.kind);
   if(F.kind==='vocab'){ $('#fSet').innerHTML=vocabCatSelect('fCat'); $('#fCat').onchange=e=>{settings.vocab.cat=e.target.value;saveSettings();fNew();renderFlash();}; }
-  else kanaPicker($('#fSet'),{},()=>{fNew();renderFlash();});
+  else kanaPicker($('#fSet'),{key:'flashSet'},()=>{fNew();renderFlash();});
   if(o.fresh||o.vocabLevel||!F.total||F.sig!==F.kind+setSig()+settings.vocab.cat) fNew();
   renderFlash();
 };

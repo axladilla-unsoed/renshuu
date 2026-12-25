@@ -116,8 +116,6 @@ aside.panel h3:first-child{margin-top:0}
 .marks{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;font-family:var(--jp);font-size:16px;color:var(--shu);min-height:20px}
 .marks span.x{color:var(--fg3)}
 .ref{display:block;width:120px;height:120px;background:#fffefa;border:1px solid var(--guide);margin-top:8px}
-.itempick{display:flex;gap:8px}
-.itempick select{flex:1;min-width:0}
 
 /* ---------- Kuis ---------- */
 .stage{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:40px 24px;text-align:center;max-width:640px}
@@ -234,3 +232,30 @@ footer{max-width:1040px;margin:0 auto;padding:0 24px 32px;font-size:12px;color:v
 
 /* bagian sinkron hanya tampil bila server sinkron terdeteksi */
 body:not(.has-sync) .sync-only{display:none}
+
+/* ---------- Menulis: pemilih kana berbentuk grid ---------- */
+.wpick{margin-top:24px}
+.wpick-head{display:flex;align-items:center;justify-content:space-between}
+.wpick-head h3{margin:0!important}
+.wpick-close,.wcur{display:none}
+.wset{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:8px 0 12px}
+.wset .seg button{padding:0 10px}
+#wGrid .kgrid{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:12px}
+#wGrid .kgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#wGrid .k{height:52px;font-size:22px;position:relative;cursor:pointer;transition:transform .12s var(--ease)}
+#wGrid .k.y{font-size:18px}
+#wGrid .k:active{transform:scale(.97)}
+#wGrid .k:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#wGrid .k .lvn{position:absolute;top:3px;right:5px;font-style:normal;font-family:var(--ui);font-size:10px;color:var(--fg3);line-height:1}
+#wGrid .ghead{margin:4px 0 6px}
+#wNextItem{width:100%;justify-content:center;margin-top:4px}
+@media (max-width:820px){
+  .wcur{display:inline-flex;margin-bottom:12px;font-size:15px}
+  .wcur [lang=ja]{font-size:20px}
+  .wcur svg{width:16px;height:16px}
+  .wpick-close{display:inline-flex}
+  .wpick{margin-top:0;position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:82vh;overflow-y:auto;background:var(--paper);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .3s var(--ease),visibility 0s linear .3s}
+  body.wpick-open .wpick{transform:none;visibility:visible;transition:transform .3s var(--ease)}
+  .wpick-backdrop{position:fixed;inset:0;z-index:29;background:rgba(31,27,22,.28)}
+  #wGrid .kgrid{max-width:420px}
+}

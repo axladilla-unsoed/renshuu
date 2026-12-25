@@ -16,7 +16,7 @@ function levelDesc(L){
   const n=levelItems(L).length, sp=levelItems(L).filter(k=>k.group==='khusus').map(k=>k.char).join(' ');
   return `${n} kana${sp?', termasuk '+sp:''}`;
 }
-function applyLevelSet(L){ if(L.script){ settings.kanaSet={script:L.script,groups:L.groups.slice()}; saveSettings(); } }
+function applyLevelSet(L){ if(L.script){ ['kanaSet','flashSet','writeSet'].forEach(key=>settings[key]={script:L.script,groups:L.groups.slice()}); saveSettings(); } }
 let openLevel=null;
 SCREENS.home=()=>{
   const R=recLevel();

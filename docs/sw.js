@@ -1,5 +1,5 @@
 /* Renshū service worker. Versi diisi saat build (hash isi dist). */
-const VERSION='433ab4946bb9';
+const VERSION='d4717d47f961';
 const SHELL_CACHE='renshuu-shell-'+VERSION;
 const FONT_CACHE='renshuu-fonts-v1';
 const SHELL=["./index.html", "./manifest.webmanifest", "./icons/apple-touch-icon-180.png", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
